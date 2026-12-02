@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
+import LiveFeed from "@/components/LiveFeed";
 import PostForm from "@/components/PostForm";
 import { getCurrentUser } from "@/lib/auth/server";
 import { listMessages } from "@/lib/db";
@@ -16,14 +17,6 @@ export default function FeedPage() {
       </Suspense>
     </main>
   );
-}
-
-function formatTime(value: string) {
-  return new Intl.DateTimeFormat("en-US", {
-    dateStyle: "medium",
-    timeStyle: "short",
-    timeZone: "UTC",
-  }).format(new Date(value)) + " UTC";
 }
 
 async function Feed() {
@@ -50,32 +43,7 @@ async function Feed() {
 
       <PostForm />
 
-      <h2 className="mt-8 mb-3 text-sm font-semibold uppercase tracking-wide text-zinc-500">All messages</h2>
-      {messages.length === 0 ? (
-        <p className="rounded-2xl border border-dashed border-zinc-300 p-8 text-center text-zinc-500 dark:border-zinc-700">
-          No messages yet. Be the first to post!
-        </p>
-      ) : (
-        <ul className="flex flex-col divide-y divide-zinc-200 overflow-hidden rounded-2xl border border-zinc-200 bg-white dark:divide-zinc-800 dark:border-zinc-800 dark:bg-zinc-950">
-          {messages.map((m) => (
-            <li key={m.id} className="flex gap-3 p-4">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-sky-100 font-bold text-sky-700 dark:bg-sky-900 dark:text-sky-200">
-                {m.author_name.charAt(0).toUpperCase()}
-              </div>
-              <div className="min-w-0 flex-1">
-                <div className="flex flex-wrap items-baseline gap-x-2">
-                  <span className="font-semibold">{m.author_name}</span>
-                  {m.user_id === user.id && <span className="text-xs text-sky-600">you</span>}
-                  <time dateTime={new Date(m.created_at).toISOString()} className="text-xs text-zinc-500">
-                    {formatTime(m.created_at)}
-                  </time>
-                </div>
-                <p className="mt-1 whitespace-pre-wrap break-words">{m.body}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      )}
+      <LiveFeed initial={messages} currentUserId={user.id} />
     </>
   );
 }

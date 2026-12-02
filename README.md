@@ -3,6 +3,7 @@
 A small social app built with the Next.js App Router. Signed-in users see one feed with every message from every user and can post their own.
 
 - **Auth:** Neon Auth (`@neondatabase/auth`) email/password sign-up and sign-in. Sessions are checked on the server in `proxy.ts`, in server components and in server actions.
+- **Realtime:** the feed subscribes to `/api/messages/stream`, a server-sent events endpoint that verifies the session, then streams new messages as they are posted. Clients reconnect automatically and resume from the last received message ID.
 - **Database:** Neon Postgres via `@neondatabase/serverless`, used only on the server.
 
 ## Environment variables (server only)
