@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
+import Avatar from "@/components/Avatar";
 import LiveFeed from "@/components/LiveFeed";
 import PostForm from "@/components/PostForm";
 import { getCurrentUser } from "@/lib/auth/server";
@@ -30,9 +32,14 @@ async function Feed() {
       <header className="mb-6 flex items-center justify-between">
         <h1 className="text-2xl font-bold">Chirp</h1>
         <div className="flex items-center gap-3 text-sm">
-          <span className="text-zinc-600 dark:text-zinc-400">
-            Signed in as <strong className="text-zinc-900 dark:text-zinc-100">{user.name}</strong>
-          </span>
+          <Link
+            href="/profile"
+            className="flex items-center gap-2 rounded-full py-1 pr-3 pl-1 hover:bg-zinc-100 dark:hover:bg-zinc-900"
+            title="Edit profile"
+          >
+            <Avatar name={user.name} src={user.avatarUrl} size="sm" />
+            <strong className="text-zinc-900 dark:text-zinc-100">{user.name}</strong>
+          </Link>
           <form action={signOutAction}>
             <button type="submit" className="rounded-full border border-zinc-300 px-3 py-1 hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-900">
               Sign out

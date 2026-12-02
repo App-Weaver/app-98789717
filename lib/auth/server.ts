@@ -1,6 +1,7 @@
 import "server-only";
 import { createNeonAuth } from "@neondatabase/auth/next/server";
 import { connection } from "next/server";
+import { getProfile } from "@/lib/db";
 
 let instance: ReturnType<typeof createNeonAuth> | undefined;
 
@@ -16,12 +17,18 @@ export function getAuth() {
   return instance;
 }
 
-export type SessionUser = { id: string; name: string; email: string };
+export type SessionUser = { id: string; name: string; email: string; avatarUrl: string | null };
 
 export async function getCurrentUser(): Promise<SessionUser | null> {
   await connection();
   const { data } = await getAuth().getSession();
   const user = data?.user;
   if (!user?.id) return null;
-  return { id: user.id, name: user.name || user.email, email: user.email };
+  const profile = await getProfile(user.id);
+  return {
+    id: user.id,
+    name: profile.display_name || user.name || user.email,
+    email: user.email,
+    avatarUrl: profile.avatar_url,
+  };
 }

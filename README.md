@@ -4,6 +4,7 @@ A small social app built with the Next.js App Router. Signed-in users see one fe
 
 - **Auth:** Neon Auth (`@neondatabase/auth`) email/password sign-up and sign-in. Sessions are checked on the server in `proxy.ts`, in server components and in server actions.
 - **Realtime:** the feed subscribes to `/api/messages/stream`, a server-sent events endpoint that verifies the session, then streams new messages as they are posted. Clients reconnect automatically and resume from the last received message ID.
+- **Profiles:** `/profile` lets signed-in users change their display name and upload a picture. Pictures are center-cropped and resized to 256×256 JPEG in the browser, validated on the server (JPEG/PNG/WebP, max 512 KB) and stored in `public.profiles`. They are served from `/api/avatars/[userId]` to signed-in users only.
 - **Database:** Neon Postgres via `@neondatabase/serverless`, used only on the server.
 
 ## Environment variables (server only)

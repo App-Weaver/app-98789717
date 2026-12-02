@@ -12,6 +12,20 @@ export const migrations = [
       `CREATE INDEX IF NOT EXISTS messages_created_at_idx ON public.messages (created_at DESC, id DESC)`,
     ],
   },
+  {
+    id: "002_create_profiles",
+    statements: [
+      `CREATE TABLE IF NOT EXISTS public.profiles (
+        user_id TEXT PRIMARY KEY,
+        display_name TEXT CHECK (display_name IS NULL OR char_length(display_name) BETWEEN 1 AND 50),
+        avatar BYTEA,
+        avatar_mime TEXT,
+        avatar_updated_at TIMESTAMPTZ,
+        updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+      )`,
+      `CREATE INDEX IF NOT EXISTS messages_user_id_idx ON public.messages (user_id)`,
+    ],
+  },
 ];
 
 export async function runMigrations(sql) {

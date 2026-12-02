@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import type { Message } from "@/lib/db";
+import Avatar from "./Avatar";
 
 function formatTime(value: string) {
   return (
@@ -51,9 +52,7 @@ export default function LiveFeed({ initial, currentUserId }: { initial: Message[
         <ul className="flex flex-col divide-y divide-zinc-200 overflow-hidden rounded-2xl border border-zinc-200 bg-white dark:divide-zinc-800 dark:border-zinc-800 dark:bg-zinc-950">
           {messages.map((m) => (
             <li key={m.id} className="flex gap-3 p-4">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-sky-100 font-bold text-sky-700 dark:bg-sky-900 dark:text-sky-200">
-                {m.author_name.charAt(0).toUpperCase()}
-              </div>
+              <Avatar name={m.author_name} src={m.avatar_url} />
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-baseline gap-x-2">
                   <span className="font-semibold">{m.author_name}</span>
