@@ -32,8 +32,7 @@ async function resizeImage(file: File): Promise<Blob> {
   );
 }
 
-const input =
-  "w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-zinc-900 outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-200 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100";
+const input = "deco-input";
 
 export default function ProfileForm({ name, avatarUrl }: { name: string; avatarUrl: string | null }) {
   const [state, formAction, pending] = useActionState<ProfileState, FormData>(updateProfileAction, {});
@@ -84,7 +83,7 @@ export default function ProfileForm({ name, avatarUrl }: { name: string; avatarU
           <input ref={fileRef} type="file" accept="image/*" onChange={onFile} className="hidden" id="avatar-input" />
           <label
             htmlFor="avatar-input"
-            className="cursor-pointer rounded-full border border-zinc-300 px-4 py-1.5 text-center text-sm font-medium hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-900"
+            className="deco-btn-outline"
           >
             {shownAvatar ? "Change picture" : "Add picture"}
           </label>
@@ -97,16 +96,16 @@ export default function ProfileForm({ name, avatarUrl }: { name: string; avatarU
                 setRemove(Boolean(avatarUrl));
                 if (fileRef.current) fileRef.current.value = "";
               }}
-              className="text-sm text-red-600 hover:underline"
+              className="text-xs tracking-[0.2em] text-ruby uppercase hover:underline"
             >
               Remove picture
             </button>
           )}
         </div>
       </div>
-      {fileError && <p role="alert" className="text-sm text-red-600">{fileError}</p>}
+      {fileError && <p role="alert" className="deco-alert">{fileError}</p>}
 
-      <label className="flex flex-col gap-1 text-sm font-medium">
+      <label className="deco-label flex flex-col gap-2">
         Display name
         <input
           name="name"
@@ -120,24 +119,24 @@ export default function ProfileForm({ name, avatarUrl }: { name: string; avatarU
       </label>
 
       {state.error && (
-        <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700 dark:bg-red-950 dark:text-red-300">
+        <p role="alert" className="deco-alert">
           {state.error}
         </p>
       )}
       {state.saved && !state.error && !pending && (
-        <p role="status" className="rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
+        <p role="status" className="deco-success">
           Profile saved.
         </p>
       )}
 
       <div className="flex items-center justify-between">
-        <Link href="/feed" className="text-sm text-sky-600 hover:underline">
+        <Link href="/feed" className="deco-link text-sm">
           ← Back to feed
         </Link>
         <button
           type="submit"
           disabled={pending || displayName.trim().length === 0}
-          className="rounded-full bg-sky-600 px-5 py-2 font-semibold text-white hover:bg-sky-700 disabled:opacity-50"
+          className="deco-btn"
         >
           {pending ? "Saving…" : "Save profile"}
         </button>

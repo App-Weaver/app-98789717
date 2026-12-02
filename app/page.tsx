@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
+import DecoHeading from "@/components/DecoHeading";
 import { getCurrentUser } from "@/lib/auth/server";
 
 async function RedirectIfSignedIn() {
@@ -11,21 +12,25 @@ async function RedirectIfSignedIn() {
 
 export default function Home() {
   return (
-    <main className="flex flex-1 flex-col items-center justify-center gap-6 px-4 py-16 text-center">
+    <main className="flex flex-1 items-center justify-center px-4 py-20">
       <Suspense fallback={null}>
         <RedirectIfSignedIn />
       </Suspense>
-      <h1 className="text-5xl font-extrabold tracking-tight">Chirp</h1>
-      <p className="max-w-md text-lg text-zinc-600 dark:text-zinc-400">
-        See what everyone is saying. One public feed with every message from every user.
-      </p>
-      <div className="flex gap-3">
-        <Link href="/auth/sign-up" className="rounded-full bg-sky-600 px-6 py-2 font-semibold text-white hover:bg-sky-700">
-          Create account
-        </Link>
-        <Link href="/auth/sign-in" className="rounded-full border border-zinc-300 px-6 py-2 font-semibold hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-900">
-          Sign in
-        </Link>
+      <div className="deco-panel flex w-full max-w-xl flex-col items-center gap-8 px-8 py-14 text-center">
+        <p className="deco-label">Est. 2026 · The Public Gazette</p>
+        <DecoHeading size="lg">Chirp</DecoHeading>
+        <div className="deco-rule w-full text-xs">◆ ◆ ◆</div>
+        <p className="max-w-md text-lg leading-relaxed text-cream/80">
+          See what everyone is saying. One grand feed with every message from every member.
+        </p>
+        <div className="flex flex-wrap justify-center gap-4">
+          <Link href="/auth/sign-up" className="deco-btn">
+            Create account
+          </Link>
+          <Link href="/auth/sign-in" className="deco-btn-outline">
+            Sign in
+          </Link>
+        </div>
       </div>
     </main>
   );

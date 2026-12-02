@@ -1,8 +1,11 @@
+import DecoHeading from "./DecoHeading";
+
 export default function AuthCard({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <main className="flex flex-1 items-center justify-center px-4 py-16">
-      <div className="w-full max-w-sm rounded-2xl border border-zinc-200 bg-white p-8 shadow-sm dark:border-zinc-800 dark:bg-zinc-950">
-        <h1 className="mb-6 text-2xl font-bold">{title}</h1>
+      <div className="deco-panel w-full max-w-sm p-10">
+        <DecoHeading>{title}</DecoHeading>
+        <div className="deco-rule my-6 text-xs">◆</div>
         {children}
       </div>
     </main>

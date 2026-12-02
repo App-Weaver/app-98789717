@@ -3,6 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import Avatar from "@/components/Avatar";
+import DecoHeading from "@/components/DecoHeading";
 import LiveFeed from "@/components/LiveFeed";
 import PostForm from "@/components/PostForm";
 import { getCurrentUser } from "@/lib/auth/server";
@@ -13,8 +14,8 @@ export const metadata: Metadata = { title: "Feed · Chirp" };
 
 export default function FeedPage() {
   return (
-    <main className="mx-auto w-full max-w-2xl flex-1 px-4 py-8">
-      <Suspense fallback={<p className="text-zinc-500">Loading feed…</p>}>
+    <main className="mx-auto w-full max-w-2xl flex-1 px-4 py-10">
+      <Suspense fallback={<p className="deco-label text-center">Loading feed…</p>}>
         <Feed />
       </Suspense>
     </main>
@@ -29,19 +30,18 @@ async function Feed() {
 
   return (
     <>
-      <header className="mb-6 flex items-center justify-between">
-        <h1 className="text-2xl font-bold">Chirp</h1>
-        <div className="flex items-center gap-3 text-sm">
-          <Link
-            href="/profile"
-            className="flex items-center gap-2 rounded-full py-1 pr-3 pl-1 hover:bg-zinc-100 dark:hover:bg-zinc-900"
-            title="Edit profile"
-          >
+      <header className="mb-10 flex flex-col items-center gap-5">
+        <DecoHeading>Chirp</DecoHeading>
+        <div className="flex w-full flex-wrap items-center justify-between gap-3 border-y border-gold/40 py-3">
+          <Link href="/profile" className="group flex items-center gap-3" title="Edit profile">
             <Avatar name={user.name} src={user.avatarUrl} size="sm" />
-            <strong className="text-zinc-900 dark:text-zinc-100">{user.name}</strong>
+            <span className="flex flex-col leading-tight">
+              <span className="font-semibold text-cream group-hover:text-gold-light">{user.name}</span>
+              <span className="text-[0.65rem] tracking-[0.25em] text-gold uppercase">Edit profile</span>
+            </span>
           </Link>
           <form action={signOutAction}>
-            <button type="submit" className="rounded-full border border-zinc-300 px-3 py-1 hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-900">
+            <button type="submit" className="deco-btn-outline">
               Sign out
             </button>
           </form>

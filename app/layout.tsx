@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Josefin_Sans, Poiret_One } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const poiret = Poiret_One({
+  variable: "--font-poiret",
+  weight: "400",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const josefin = Josefin_Sans({
+  variable: "--font-josefin",
   subsets: ["latin"],
 });
 
@@ -19,11 +20,13 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en" className={`${poiret.variable} ${josefin.variable} h-full antialiased`}>
+      <body className="min-h-full flex flex-col">
+        {children}
+        <footer className="mt-auto px-4 py-6">
+          <div className="deco-rule mx-auto max-w-2xl text-xs tracking-[0.4em]">◆ CHIRP ◆</div>
+        </footer>
+      </body>
     </html>
   );
 }
